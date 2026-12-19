@@ -31,7 +31,8 @@ const features = [
 
 const setupContents = [
   { name: 'GravityLocal.exe', note: 'Tek dosya Windows AI IDE uygulaması' },
-  { name: 'gravitylocal.ico', note: 'Uygulama ve kısayol simgesi' },
+  { name: 'gravitylocal-coder (Modelfile)', note: 'Kurulumda otomatik oluşturulan özel Ollama modeli' },
+  { name: 'model_modla.py', note: 'Kendi temel modelini modlamak için CLI aracı' },
   { name: 'Masaüstü & Başlat Kısayolu', note: 'Kurulum sihirbazı tarafından oluşturulur' },
   { name: 'Ollama Kurulum Seçeneği', note: 'Yoksa tek tikle winget üzerinden kurar' },
   { name: 'README.md & requirements.txt', note: 'Kullanım notları ve bağımlılık listesi' },
