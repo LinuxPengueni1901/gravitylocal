@@ -1,6 +1,6 @@
-const SETUP_URL = './GravityLocal_Setup_v1.0.0.exe'
-const SETUP_FILE = 'GravityLocal_Setup_v1.0.0.exe'
-const SETUP_SIZE = '68.1 MB'
+const SETUP_URL = './GravityLocal_Setup_v1.1.0.exe'
+const SETUP_FILE = 'GravityLocal_Setup_v1.1.0.exe'
+const SETUP_SIZE = '68.2 MB'
 
 const features = [
   {
@@ -50,7 +50,7 @@ export default function App() {
           <div className="brand">
             <img src="./gravitylocal.ico" alt="GravityLocal simgesi" />
             <span>GravityLocal</span>
-            <span className="ver-pill mono">v1.0.0</span>
+            <span className="ver-pill mono">v1.1.0</span>
           </div>
           <nav className="nav-links">
             <a href="#ozellikler">Özellikler</a>
@@ -134,7 +134,7 @@ export default function App() {
 
       <footer className="footer">
         <div className="wrap footer-inner">
-          <span>GravityLocal v1.0.0 — Python &amp; PyQt6 ile yerel AI IDE</span>
+          <span>GravityLocal v1.1.0 — Python &amp; PyQt6 ile yerel AI IDE</span>
           <span>Ollama ile tamamen yerel çalışır</span>
         </div>
       </footer>
