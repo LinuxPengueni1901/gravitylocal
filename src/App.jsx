@@ -1,5 +1,6 @@
-const ZIP_URL = './GravityLocal-v1.0.0.zip'
-const ZIP_SIZE = '35.5 MB'
+const SETUP_URL = './GravityLocal_Setup_v1.0.0.exe'
+const SETUP_FILE = 'GravityLocal_Setup_v1.0.0.exe'
+const SETUP_SIZE = '68.1 MB'
 
 const features = [
   {
@@ -7,8 +8,12 @@ const features = [
     text: 'Dosyaları listeler, okur, plan çıkarır, düzenler ve istersen terminalde çalıştırıp sonucu kontrol eder.',
   },
   {
+    title: 'Canlı düşünce adımları',
+    text: 'Ajan çalışırken yaptığı her adımı zaman damgalı ve açılır-kapanır kartta gösterir; reasoning modellerini (<think>) destekler.',
+  },
+  {
     title: 'Çift katmanlı araç çağırma',
-    text: 'Araç desteği olan modellerde Ollama tools API kullanır, küçük modellerde JSON geri dönüşüyle devam eder.',
+    text: 'Ollama tools API yanında çıplak JSON araç çağrılarını ve kod bloklarını otomatik yakalayıp Diff açar.',
   },
   {
     title: '3 izin modu',
@@ -19,28 +24,25 @@ const features = [
     text: 'Editörde seçtiğin kod bloğuna açıklama, düzeltme ya da refactor uygulamak için sohbete geçmen gerekmez.',
   },
   {
-    title: 'Proje kuralları ve notlar',
-    text: '.gravityrules dosyasını doğrudan arayüzden düzenleyebilirsin. Öğrenilen notlar .gravity/knowledge.md içinde tutulur.',
-  },
-  {
-    title: 'Entegre PowerShell terminali',
-    text: 'Aktif dosyayı F5 ile tek tuşla çalıştırırsın. /plan, /fix, /test, /explain ve /refactor komutları hazır gelir.',
+    title: 'Tek tıkla Windows Setup',
+    text: 'Artık .bat dosyalarıyla uğraşmak yok. Karanlık temalı kurulum sihirbazı kısayolları ve isteğe bağlı Ollama kurulumunu halleder.',
   },
 ]
 
-const zipFiles = [
-  { name: 'GravityLocal.exe', note: 'Tek dosya Windows uygulaması' },
-  { name: 'ollama_kur.bat', note: 'Ollama ve model kurucu' },
-  { name: 'baslat.bat', note: 'Python/.venv hazırlayıp açan başlatıcı' },
-  { name: 'requirements.txt', note: 'PyQt6>=6.5.0, requests>=2.31.0' },
-  { name: 'README.md', note: 'Kısa kullanım notları' },
+const setupContents = [
+  { name: 'GravityLocal.exe', note: 'Tek dosya Windows AI IDE uygulaması' },
+  { name: 'gravitylocal.ico', note: 'Uygulama ve kısayol simgesi' },
+  { name: 'Masaüstü & Başlat Kısayolu', note: 'Kurulum sihirbazı tarafından oluşturulur' },
+  { name: 'Ollama Kurulum Seçeneği', note: 'Yoksa tek tikle winget üzerinden kurar' },
+  { name: 'README.md & requirements.txt', note: 'Kullanım notları ve bağımlılık listesi' },
 ]
 
 const shortcuts = [
+  { key: 'Ctrl+P', desc: 'Komut paleti' },
   { key: 'Ctrl+S', desc: 'Dosyayı kaydet' },
   { key: 'Ctrl+F', desc: 'Dosyada ara' },
-  { key: 'Ctrl+I', desc: 'Satır içi düzenleme' },
-  { key: 'Ctrl+Enter', desc: 'Mesajı gönder' },
+  { key: 'Ctrl+I', desc: 'Satır içi AI' },
+  { key: 'Enter', desc: 'Mesajı gönder' },
   { key: 'F5', desc: 'Dosyayı çalıştır' },
 ]
 
@@ -58,7 +60,7 @@ export default function App() {
             <a href="#ozellikler">Özellikler</a>
             <a href="#kurulum">Kurulum</a>
             <a href="#indir" className="nav-dl">
-              İndir (.zip)
+              İndir (.exe)
             </a>
           </nav>
         </div>
@@ -72,18 +74,19 @@ export default function App() {
             </h1>
             <p className="hero-sub">
               API limitleri ve bulut zorunluluğu olmadan, doğrudan kendi bilgisayarında kod okuyan,
-              planlayan ve diff üzerinden düzenleme öneren Python / PyQt6 geliştirme ortamı.
+              düşünce adımlarını canlı gösteren ve diff üzerinden düzenleme öneren Python / PyQt6
+              geliştirme ortamı.
             </p>
             <div className="hero-actions">
-              <a className="btn-primary" href={ZIP_URL} download="GravityLocal-v1.0.0.zip">
-                Paketi İndir (.zip · {ZIP_SIZE})
+              <a className="btn-primary" href={SETUP_URL} download={SETUP_FILE}>
+                Windows Setup İndir (.exe · {SETUP_SIZE})
               </a>
               <a className="btn-secondary" href="#kurulum">
                 Nasıl kurulur?
               </a>
             </div>
             <p className="meta-note">
-              Windows · GravityLocal.exe, ollama_kur.bat ve baslat.bat tek pakette
+              Windows 10/11 · Tek dosya kurulum sihirbazı — .bat betiği gerekmez
             </p>
 
             <div className="mockup-wrap" aria-label="GravityLocal arayüz önizlemesi">
@@ -156,12 +159,12 @@ export default function App() {
           <div className="wrap">
             <h2 className="section-title">İndir</h2>
             <p className="section-desc">
-              Tek arşiv içinde çalıştırılabilir uygulama, Ollama kurucusu ve başlatıcı birlikte
-              geliyor.
+              Tek kurulum dosyası ile masaüstü kısayolu, Başlat menüsü girişi ve isteğe bağlı
+              Ollama kurulumu birlikte gelir.
             </p>
             <div className="dl-panel">
               <ul className="file-list">
-                {zipFiles.map((item) => (
+                {setupContents.map((item) => (
                   <li key={item.name}>
                     <code className="mono">{item.name}</code>
                     <span>{item.note}</span>
@@ -169,14 +172,13 @@ export default function App() {
                 ))}
               </ul>
               <div className="dl-right">
-                <h3>GravityLocal-v1.0.0.zip</h3>
+                <h3>{SETUP_FILE}</h3>
                 <p>
-                  Klasöre çıkardıktan sonra Ollama yoksa önce <code>ollama_kur.bat</code> dosyasını
-                  çalıştırıp model indirebilirsin. Sonrasında <code>GravityLocal.exe</code> veya{' '}
-                  <code>baslat.bat</code> ile açılıyor.
+                  İndirdikten sonra çift tıkla, kurulum klasörünü seç ve başlat. Python kurmana ya da{' '}
+                  <code>.bat</code> betiği çalıştırmana gerek kalmaz; her şey tek pakettedir.
                 </p>
-                <a className="btn-primary" href={ZIP_URL} download="GravityLocal-v1.0.0.zip">
-                  GravityLocal-v1.0.0.zip İndir ({ZIP_SIZE})
+                <a className="btn-primary" href={SETUP_URL} download={SETUP_FILE}>
+                  Windows Setup İndir ({SETUP_SIZE})
                 </a>
               </div>
             </div>
@@ -193,29 +195,29 @@ export default function App() {
             <div className="steps">
               <div className="card">
                 <span className="step-num">1. Adım</span>
-                <h3>Ollama ve model</h3>
+                <h3>Setup’ı çalıştır</h3>
                 <p>
-                  <code>ollama_kur.bat</code> ile Ollama’yı kurup donanımına göre bir model seç.
+                  <code>{SETUP_FILE}</code> dosyasını aç, istersen Ollama otomatik kurulum kutusunu
+                  işaretle ve kurulumu bitir.
+                </p>
+                <pre className="code-box">{SETUP_FILE}</pre>
+              </div>
+              <div className="card">
+                <span className="step-num">2. Adım</span>
+                <h3>Bir model indir</h3>
+                <p>
+                  Donanımına göre Ollama terminalinden kodlama için önerilen bir model indir:
                 </p>
                 <pre className="code-box">ollama pull qwen2.5-coder:7b</pre>
               </div>
               <div className="card">
-                <span className="step-num">2. Adım</span>
-                <h3>Başlat</h3>
-                <p>
-                  <code>baslat.bat</code> Python ve <code>.venv</code> ortamını hazırlayıp IDE’yi
-                  açar. İstersen doğrudan <code>GravityLocal.exe</code> de kullanabilirsin.
-                </p>
-                <pre className="code-box">pip install -r requirements.txt</pre>
-              </div>
-              <div className="card">
                 <span className="step-num">3. Adım</span>
-                <h3>Model boyutları</h3>
+                <h3>IDE’yi aç ve kodla</h3>
                 <p>
-                  <code>3b</code> hafif (~2 GB), <code>7b</code> dengeli ve önerilen (~4.7 GB),{' '}
-                  <code>14b</code> ise yüksek RAM/GPU (~9 GB) için uygundur.
+                  Masaüstü kısayolundan <code>GravityLocal AI IDE</code>’yi başlat. <code>3b</code>{' '}
+                  hafif (~2 GB), <code>7b</code> dengeli (~4.7 GB), <code>14b</code> güçlü (~9 GB).
                 </p>
-                <pre className="code-box">python main.py</pre>
+                <pre className="code-box">Ctrl+P · Komut Paleti</pre>
               </div>
             </div>
 
