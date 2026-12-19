@@ -24,8 +24,12 @@ const features = [
     text: 'Editörde seçtiğin kod bloğuna açıklama, düzeltme ya da refactor uygulamak için sohbete geçmen gerekmez.',
   },
   {
+    title: 'Özel gravitylocal-coder modeli',
+    text: 'Kurulum sihirbazı, Ollama’daki mevcut kodlama modelini temel alıp araç çağırma ve Diff üretimine optimize edilmiş gravitylocal-coder modelini otomatik oluşturur.',
+  },
+  {
     title: 'Tek tıkla Windows Setup',
-    text: 'Artık .bat dosyalarıyla uğraşmak yok. Karanlık temalı kurulum sihirbazı kısayolları ve isteğe bağlı Ollama kurulumunu halleder.',
+    text: 'Artık .bat dosyalarıyla uğraşmak yok. Karanlık temalı kurulum sihirbazı kısayolları, isteğe bağlı Ollama kurulumunu ve model modlamayı halleder.',
   },
 ]
 
@@ -97,7 +101,7 @@ export default function App() {
                   <i />
                   <i />
                 </div>
-                <span className="mono">GravityLocal IDE — qwen2.5-coder:7b</span>
+                <span className="mono">GravityLocal IDE — gravitylocal-coder</span>
                 <span>Yerel · Ollama</span>
               </div>
               <div className="mockup-grid">
@@ -198,25 +202,27 @@ export default function App() {
                 <span className="step-num">1. Adım</span>
                 <h3>Setup’ı çalıştır</h3>
                 <p>
-                  <code>{SETUP_FILE}</code> dosyasını aç, istersen Ollama otomatik kurulum kutusunu
-                  işaretle ve kurulumu bitir.
+                  <code>{SETUP_FILE}</code> dosyasını aç. İstersen Ollama kurulumunu ve{' '}
+                  <code>gravitylocal-coder</code> özel model oluşturma kutusunu işaretli bırak.
                 </p>
                 <pre className="code-box">{SETUP_FILE}</pre>
               </div>
               <div className="card">
                 <span className="step-num">2. Adım</span>
-                <h3>Bir model indir</h3>
+                <h3>Modeli hazırla</h3>
                 <p>
-                  Donanımına göre Ollama terminalinden kodlama için önerilen bir model indir:
+                  Bilgisayarında önceden model yoksa bir temel model indirip kurulum klasöründe{' '}
+                  <code>model_modla.py</code> çalıştır:
                 </p>
-                <pre className="code-box">ollama pull qwen2.5-coder:7b</pre>
+                <pre className="code-box">ollama pull qwen2.5-coder:7b{'\n'}python model_modla.py</pre>
               </div>
               <div className="card">
                 <span className="step-num">3. Adım</span>
                 <h3>IDE’yi aç ve kodla</h3>
                 <p>
-                  Masaüstü kısayolundan <code>GravityLocal AI IDE</code>’yi başlat. <code>3b</code>{' '}
-                  hafif (~2 GB), <code>7b</code> dengeli (~4.7 GB), <code>14b</code> güçlü (~9 GB).
+                  Masaüstü kısayolundan <code>GravityLocal AI IDE</code>’yi başlat ve model
+                  olarak <code>gravitylocal-coder</code> seç. <code>3b</code> hafif (~2 GB),{' '}
+                  <code>7b</code> dengeli (~4.7 GB).
                 </p>
                 <pre className="code-box">Ctrl+P · Komut Paleti</pre>
               </div>
