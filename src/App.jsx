@@ -1,11 +1,11 @@
-const V110_URL = './GravityLocal_Setup_v1.1.0.exe'
-const V110_FILE = 'GravityLocal_Setup_v1.1.0.exe'
-const V110_SIZE = '68.2 MB'
+const V120_URL = './GravityLocal_Setup_v1.2.0.exe'
+const V120_FILE = 'GravityLocal_Setup_v1.2.0.exe'
+const V120_SIZE = '68.8 MB'
 
 const metrics = [
   { val: '%100', lbl: 'Yerel & Gizli' },
-  { val: 'v1.1.0', lbl: 'Güncel Sürüm' },
-  { val: '68.2 MB', lbl: 'Tek Dosya Setup' },
+  { val: 'v1.2.0', lbl: 'UX Güncellemesi' },
+  { val: '68.8 MB', lbl: 'Tek Dosya Setup' },
   { val: '0 TL', lbl: 'API Limiti Yok' },
 ]
 
@@ -66,10 +66,10 @@ const icons = {
 const features = [
   {
     span2: true,
-    tag: 'YENİ · v1.1.0',
+    tag: 'YENİ · v1.2.0 UX',
     icon: icons.terminal,
-    title: 'Canlı Model Konsolu',
-    text: 'Eski araç günlüğü yerine tam donanımlı Konsol: modelin canlı yanıt token’larını, <think> düşünce akışını, araç çıktılarını ve hata mesajlarını filtreleyerek izle; aynı satırdan PowerShell komutu çalıştır.',
+    title: 'Aurora Tema & Canlı Model Konsolu',
+    text: 'IDE, web sitesi ve kurulum uygulaması aynı Aurora & Electric Indigo tasarım dilinde buluştu. Canlı Model Konsolu ile <think> düşünce akışını, yanıt token’larını ve araç çıktılarını filtreleyerek izle; aynı satırdan PowerShell komutu çalıştır.',
   },
   {
     icon: icons.bot,
@@ -98,20 +98,20 @@ const features = [
   },
   {
     span2: true,
-    tag: 'OTOMATİK',
+    tag: 'AKILLI KURULUM',
     icon: icons.sparkles,
-    title: 'Özel gravitylocal-coder modeli & Akıllı Kurulum',
-    text: 'Çerçevesiz IDE temalı kurulum uygulaması Ollama’yı kurar, kodlama modelini indirir, araç çağırma ve Diff üretimine optimize edilmiş gravitylocal-coder modelini otomatik uyarlar. Eski sürümü algılayıp “Güncelleme var!” bildirimi verir; onarım ve kaldırma desteği gömülüdür.',
+    title: 'Açılışta Repo Sürüm Kontrolü & Otomatik Güncelleme',
+    text: 'Kurulum uygulaması açılmadan önce GitHub reposundaki version.json dosyasını kontrol eder; elindeki setup eskiyse yeni sürümü indirmeyi teklif eder. Ayrıca Ollama’yı kurar, gravitylocal-coder modelini uyarlar, onarma ve kaldırma araçlarını gömülü sunar.',
   },
 ]
 
 const setupContents = [
-  { name: 'GravityLocal.exe', note: 'Model Konsollu & Aurora temalı tek dosya IDE' },
+  { name: 'GravityLocal.exe', note: 'Aurora temalı & Model Konsollu tek dosya IDE' },
+  { name: 'Repo Sürüm Kontrolü', note: 'Setup açılmadan önce yeni sürümü otomatik denetler' },
   { name: 'gravitylocal-coder (Modelfile)', note: 'Araç çağırmaya optimize özel Ollama modeli' },
   { name: 'model_modla.py', note: 'Kendi temel modelini modlamak için CLI aracı' },
   { name: 'Kur / Onar / Güncelle / Kaldır', note: 'Aynı .exe içinde gömülü bakım ve sürüm algılama' },
   { name: 'Windows Uygulamalar Kaydı', note: 'Ayarlar üzerinden doğrudan onarım ve kaldırma' },
-  { name: 'README.md & requirements.txt', note: 'Kullanım notları ve bağımlılık listesi' },
 ]
 
 export default function App() {
@@ -127,7 +127,7 @@ export default function App() {
               <img src="./gravitylocal.ico" alt="GravityLocal simgesi" />
             </span>
             <span>GravityLocal</span>
-            <span className="ver-pill mono">v1.1.0</span>
+            <span className="ver-pill mono">v1.2.0</span>
           </div>
           <nav className="nav-links">
             <a href="#ozellikler">Özellikler</a>
@@ -144,27 +144,26 @@ export default function App() {
           <div className="wrap">
             <div className="eyebrow">
               <span className="pulse-dot" />
-              <span>v1.1.0 · Canlı Model Konsolu &amp; Otomatik Güncelleme</span>
+              <span>v1.2.0 · UX Güncellemesi &amp; Repo Sürüm Kontrolü</span>
             </div>
             <h1>
               Ollama ile yerelde çalışan <span className="grad-text">otonom AI IDE</span>
             </h1>
             <p className="hero-sub">
               API limitleri ve bulut zorunluluğu olmadan, doğrudan kendi bilgisayarında kod okuyan,
-              düşünce adımlarını canlı Konsol’da akıtan ve unified diff ile düzenleme yapan Python /
-              PyQt6 geliştirme ortamı.
+              Aurora arayüzü ve canlı Konsol’uyla öne çıkan Python / PyQt6 geliştirme ortamı.
             </p>
             <div className="hero-actions">
-              <a className="btn-primary" href={V110_URL} download={V110_FILE}>
+              <a className="btn-primary" href={V120_URL} download={V120_FILE}>
                 {icons.download}
-                <span>Windows için İndir ({V110_SIZE})</span>
+                <span>Windows için İndir ({V120_SIZE})</span>
               </a>
               <a className="btn-secondary" href="./karsilastir.html">
                 Öncesi / Sonrası (%50 / %50) ↗
               </a>
             </div>
             <p className="meta-note">
-              Windows 10 / 11 · Tek dosya otomatik kurulum · Onarma &amp; kaldırma gömülü
+              Windows 10 / 11 · UX Güncellemesi · Repo sürüm kontrolü ve bakım araçları gömülü
             </p>
 
             <div className="metrics" aria-label="Öne çıkan değerler">
@@ -182,7 +181,7 @@ export default function App() {
           <div className="wrap">
             <div className="section-head">
               <span className="section-kicker">Yetenekler</span>
-              <h2 className="section-title">Yerel geliştirme için tasarlandı</h2>
+              <h2 className="section-title">v1.2.0 UX Güncellemesi ile yenilendi</h2>
               <p className="section-desc">
                 Tüm iletişim bilgisayarındaki Ollama servisi üzerinden geçer; kodun, dosyaların ve
                 düşünce izin makinenin dışına çıkmaz.
@@ -211,7 +210,7 @@ export default function App() {
                 </h2>
                 <p className="section-desc" style={{ marginBottom: 0 }}>
                   Ayrı karşılaştırma sayfasında sol %50’de klasik v1.0.0 sitesinin tamamı, sağ
-                  %50’de yeni v1.1.0 Aurora sitesinin tamamı bağımsız olarak açılır.
+                  %50’de güncel Aurora sitesinin tamamı bağımsız olarak açılır.
                 </p>
               </div>
               <div className="dl-right" style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
@@ -230,10 +229,10 @@ export default function App() {
           <div className="wrap">
             <div className="section-head">
               <span className="section-kicker">Tek Paket</span>
-              <h2 className="section-title">GravityLocal v1.1.0’ı indir</h2>
+              <h2 className="section-title">GravityLocal v1.2.0’ı indir</h2>
               <p className="section-desc">
-                Çift tıkla, gerisini IDE temalı otomatik kurulum halletsin: Ollama, kodlama modeli,
-                gravitylocal-coder uyarlaması ve kısayollar tek pakette.
+                UX Güncellemesi ile gelen yeni kurulum dosyası açılmadan önce repodaki en son sürümü
+                kontrol eder; eskiyse indirmeyi teklif eder.
               </p>
             </div>
             <div className="dl-panel">
@@ -247,18 +246,18 @@ export default function App() {
               </ul>
               <div className="dl-right">
                 <div className="dl-badge-row">
-                  <span className="dl-chip mono">v1.1.0</span>
-                  <span className="dl-chip green">Windows 10/11</span>
-                  <span className="dl-chip mono">{V110_SIZE}</span>
+                  <span className="dl-chip mono">v1.2.0</span>
+                  <span className="dl-chip green">UX Güncellemesi</span>
+                  <span className="dl-chip mono">{V120_SIZE}</span>
                 </div>
-                <h3 className="mono">{V110_FILE}</h3>
+                <h3 className="mono">{V120_FILE}</h3>
                 <p>
-                  Önceki sürüm kuruluysa otomatik olarak algılar ve tek tıkla günceller. İstersen
-                  Windows Ayarlar üzerinden doğrudan onarabilir veya kaldırabilirsin.
+                  Eski kurulumu veya eski setup sürümünü otomatik algılar; Windows Ayarlar üzerinden
+                  doğrudan onarabilir veya kaldırabilirsin.
                 </p>
-                <a className="btn-primary" href={V110_URL} download={V110_FILE}>
+                <a className="btn-primary" href={V120_URL} download={V120_FILE}>
                   {icons.download}
-                  <span>İndir · {V110_SIZE}</span>
+                  <span>İndir · {V120_SIZE}</span>
                 </a>
               </div>
             </div>
@@ -270,7 +269,7 @@ export default function App() {
         <div className="wrap footer-inner">
           <span className="footer-brand">
             <img src="./gravitylocal.ico" alt="" width="16" height="16" style={{ borderRadius: 4 }} />
-            <span>GravityLocal AI IDE · v1.1.0</span>
+            <span>GravityLocal AI IDE · v1.2.0 (UX Güncellemesi)</span>
           </span>
           <span>Python &amp; PyQt6 · Ollama ile tamamen yerel çalışır</span>
         </div>
