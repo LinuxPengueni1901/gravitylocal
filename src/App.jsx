@@ -2,7 +2,7 @@ import { useState } from 'react'
 import AccountModal from './AccountModal'
 import { getSession } from './supabase'
 
-const V120_FILE = 'GravityLocal_Setup_v1.2.0.exe'
+const V120_FILE = 'GravityLocal_Setup_v1.3.0.exe'
 const V120_SIZE = '68.8 MB'
 const V120_URL = [
   'https:',
@@ -17,7 +17,7 @@ const V120_URL = [
 
 const metrics = [
   { val: '%100', lbl: 'Yerel & Gizli' },
-  { val: 'v1.2.0', lbl: 'UX Güncellemesi' },
+  { val: 'v1.3.0', lbl: 'Hesap & Bulut' },
   { val: '68.8 MB', lbl: 'Tek Dosya Setup' },
   { val: '0 TL', lbl: 'API Limiti Yok' },
 ]
@@ -79,7 +79,7 @@ const icons = {
 const features = [
   {
     span2: true,
-    tag: 'YENİ · v1.2.0 UX',
+    tag: 'YENİ · v1.3.0 HESAP & BULUT',
     icon: icons.terminal,
     title: 'Aurora Tema & Canlı Model Konsolu',
     text: 'IDE, web sitesi ve kurulum uygulaması aynı Aurora & Electric Indigo tasarım dilinde buluştu. Canlı Model Konsolu ile <think> düşünce akışını, yanıt token’larını ve araç çıktılarını filtreleyerek izle; aynı satırdan PowerShell komutu çalıştır.',
@@ -143,7 +143,7 @@ export default function App() {
               <img src="./gravitylocal.ico" alt="GravityLocal simgesi" />
             </span>
             <span>GravityLocal</span>
-            <span className="ver-pill mono">v1.2.0</span>
+            <span className="ver-pill mono">v1.3.0</span>
           </div>
           <nav className="nav-links">
             <a href="#ozellikler">Özellikler</a>
@@ -167,7 +167,7 @@ export default function App() {
           <div className="wrap">
             <div className="eyebrow">
               <span className="pulse-dot" />
-              <span>v1.2.0 · UX Güncellemesi &amp; Repo Sürüm Kontrolü</span>
+              <span>v1.3.0 · Hesap &amp; Bulut Sohbetler (Supabase)</span>
             </div>
             <h1>
               Ollama ile yerelde çalışan <span className="grad-text">otonom AI IDE</span>
@@ -204,7 +204,7 @@ export default function App() {
           <div className="wrap">
             <div className="section-head">
               <span className="section-kicker">Yetenekler</span>
-              <h2 className="section-title">v1.2.0 UX Güncellemesi ile yenilendi</h2>
+              <h2 className="section-title">v1.3.0 Hesap &amp; Bulut Sohbetler ile yenilendi</h2>
               <p className="section-desc">
                 Tüm iletişim bilgisayarındaki Ollama servisi üzerinden geçer; kodun, dosyaların ve
                 düşünce izin makinenin dışına çıkmaz.
@@ -252,7 +252,7 @@ export default function App() {
           <div className="wrap">
             <div className="section-head">
               <span className="section-kicker">Tek Paket</span>
-              <h2 className="section-title">GravityLocal v1.2.0’ı indir</h2>
+              <h2 className="section-title">GravityLocal v1.3.0’ı indir</h2>
               <p className="section-desc">
                 UX Güncellemesi ile gelen yeni kurulum dosyası açılmadan önce repodaki en son sürümü
                 kontrol eder; eskiyse indirmeyi teklif eder.
@@ -269,8 +269,8 @@ export default function App() {
               </ul>
               <div className="dl-right">
                 <div className="dl-badge-row">
-                  <span className="dl-chip mono">v1.2.0</span>
-                  <span className="dl-chip green">UX Güncellemesi</span>
+                  <span className="dl-chip mono">v1.3.0</span>
+                  <span className="dl-chip green">Hesap &amp; Bulut</span>
                   <span className="dl-chip mono">{V120_SIZE}</span>
                 </div>
                 <h3 className="mono">{V120_FILE}</h3>
@@ -292,7 +292,7 @@ export default function App() {
         <div className="wrap footer-inner">
           <span className="footer-brand">
             <img src="./gravitylocal.ico" alt="" width="16" height="16" style={{ borderRadius: 4 }} />
-            <span>GravityLocal AI IDE · v1.2.0 (UX Güncellemesi)</span>
+            <span>GravityLocal AI IDE · v1.3.0 (Hesap &amp; Bulut Sohbetler)</span>
           </span>
           <span>Python &amp; PyQt6 · Ollama ile tamamen yerel çalışır</span>
         </div>
