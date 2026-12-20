@@ -3,57 +3,122 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>GravityLocal v1.2.0 — UX Güncellemesi · Yerel AI IDE</title>
+    <title>GravityLocal AI IDE v1.2.0 — Ücretsiz Yerel Ollama Kod Editörü</title>
     <meta
       name="description"
-      content="GravityLocal AI IDE v1.2.0 UX Güncellemesi: Aurora tema, canlı Model Konsolu, repo sürüm kontrolü yapan otomatik kurulum ve diff tabanlı yerel Ollama geliştirme ortamı."
+      content="GravityLocal (Gravity Local IDE), Ollama ile tamamen kendi bilgisayarınızda ve internetsiz çalışan ücretsiz Windows AI kod editörüdür. v1.2.0 UX Güncellemesi ile Aurora tema, canlı Model Konsolu, unified diff ve otomatik güncelleme kontrolü sunar."
     />
     <meta
       name="keywords"
-      content="GravityLocal, AI IDE, yerel AI IDE, Ollama IDE, ücretsiz kod editörü, PyQt6 IDE, otonom kodlama ajanı, gravitylocal-coder, Windows AI IDE"
+      content="GravityLocal, Gravity Local IDE, yerel AI IDE, Ollama IDE, çevrimdışı kod editörü, offline AI IDE, ücretsiz AI kod editörü, PyQt6 IDE, otonom kodlama ajanı, gravitylocal-coder, Windows AI IDE, Antigravity alternatifi"
     />
     <meta name="author" content="GravityLocal" />
-    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
-    <meta name="googlebot" content="index, follow" />
+    <meta name="application-name" content="GravityLocal AI IDE" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1" />
     <meta name="theme-color" content="#06080D" />
+
+    <!-- Open Graph -->
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="tr_TR" />
     <meta property="og:site_name" content="GravityLocal AI IDE" />
-    <meta property="og:title" content="GravityLocal v1.2.0 — UX Güncellemesi · Yerel AI IDE" />
+    <meta property="og:title" content="GravityLocal AI IDE v1.2.0 — Ücretsiz Yerel Ollama Kod Editörü" />
     <meta
       property="og:description"
-      content="v1.2.0 UX Güncellemesi: Aurora tema, canlı Model Konsolu ve açılışta GitHub sürüm kontrolü yapan akıllı kurulum."
+      content="Bulut ve API limiti olmadan Ollama ile yerelde çalışan ücretsiz Windows AI IDE. v1.2.0 UX Güncellemesi: Aurora tema, canlı Model Konsolu ve repo sürüm kontrollü kurulum."
     />
     <meta property="og:image" content="./gravitylocal.ico" />
+
+    <!-- Twitter Card -->
     <meta name="twitter:card" content="summary" />
-    <meta name="twitter:title" content="GravityLocal v1.2.0 — UX Güncellemesi · Yerel AI IDE" />
+    <meta name="twitter:title" content="GravityLocal AI IDE v1.2.0 — Ücretsiz Yerel Ollama Kod Editörü" />
     <meta
       name="twitter:description"
-      content="Ollama ile kendi bilgisayarınızda çalışan, v1.2.0 UX Güncellemesi ile yenilenen ücretsiz Windows AI IDE."
+      content="Ollama ile kendi bilgisayarınızda internetsiz çalışan ücretsiz Windows AI IDE. v1.2.0 UX Güncellemesi ile yenilendi."
     />
     <meta name="twitter:image" content="./gravitylocal.ico" />
+
     <link rel="icon" type="image/x-icon" href="./gravitylocal.ico" />
     <link rel="apple-touch-icon" href="./gravitylocal.ico" />
+
+    <!-- Structured Data: WebSite + SoftwareApplication + FAQPage -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "SoftwareApplication",
-        "name": "GravityLocal AI IDE",
-        "softwareVersion": "1.2.0",
-        "operatingSystem": "Windows 10, Windows 11",
-        "applicationCategory": "DeveloperApplication",
-        "inLanguage": "tr",
-        "description": "Ollama ile tamamen yerelde çalışan, v1.2.0 UX Güncellemesi ile Aurora tema, Model Konsolu ve repo sürüm kontrollü akıllı kurulum sunan ücretsiz yapay zeka geliştirme ortamı.",
-        "offers": {
-          "@type": "Offer",
-          "price": "0",
-          "priceCurrency": "TRY"
-        }
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "name": "GravityLocal AI IDE",
+            "alternateName": ["GravityLocal", "Gravity Local IDE"],
+            "inLanguage": "tr"
+          },
+          {
+            "@type": "SoftwareApplication",
+            "name": "GravityLocal AI IDE",
+            "alternateName": ["GravityLocal", "Gravity Local IDE"],
+            "softwareVersion": "1.2.0",
+            "releaseNotes": "UX Güncellemesi: Aurora tema, canlı Model Konsolu ve açılışta GitHub repo sürüm kontrolü yapan akıllı kurulum.",
+            "operatingSystem": "Windows 10, Windows 11",
+            "applicationCategory": "DeveloperApplication",
+            "inLanguage": "tr",
+            "fileSize": "68.8 MB",
+            "softwareRequirements": "Ollama (kurulum uygulaması tarafından otomatik kurulur)",
+            "description": "Ollama ile tamamen kendi bilgisayarınızda ve internetsiz çalışan, Aurora temalı, canlı Model Konsolu, unified diff ve özel gravitylocal-coder modeli sunan ücretsiz Windows yapay zeka geliştirme ortamı.",
+            "featureList": [
+              "Otonom kodlama ajanı döngüsü",
+              "Canlı Model Konsolu (<think> ve araç çıktıları)",
+              "Aurora & Electric Indigo arayüz teması",
+              "Çift katmanlı araç çağırma ve Unified Diff",
+              "Satır içi AI düzenleme (Ctrl+I) ve komut paleti (Ctrl+P)",
+              "Açılışta GitHub repo sürüm kontrolü yapan tek dosya kurulum"
+            ],
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "TRY"
+            }
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "GravityLocal AI IDE nedir?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "GravityLocal (Gravity Local IDE), Ollama ile tamamen kendi bilgisayarınızda çalışan, bulut veya API limiti gerektirmeyen ücretsiz bir Windows AI kod editörüdür."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "GravityLocal ücretsiz mi ve internetsiz çalışır mı?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Evet, tamamen ücretsizdir. Model indirildikten sonra tüm kod analizi ve yapay zeka işlemleri yerel Ollama servisi üzerinden internetsiz çalışır."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "GravityLocal v1.2.0 UX Güncellemesi neler getiriyor?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "v1.2.0 sürümü Aurora tema uyumu, canlı Model Konsolu, açılışta GitHub reposundan sürüm kontrolü yaparak eski kurulumları uyaran akıllı kurulum ve gömülü onarma/kaldırma araçları içerir."
+                }
+              }
+            ]
+          }
+        ]
       }
     </script>
   </head>
   <body>
     <div id="root"></div>
+    <noscript>
+      <main style="max-width:760px;margin:40px auto;padding:0 16px;font-family:sans-serif;color:#eef2fb;background:#06080d;">
+        <h1>GravityLocal AI IDE v1.2.0 — Ücretsiz Yerel Ollama Kod Editörü</h1>
+        <p>GravityLocal (Gravity Local IDE), API limiti ve bulut zorunluluğu olmadan Ollama ile tamamen kendi bilgisayarınızda çalışan ücretsiz Windows AI kod editörüdür. v1.2.0 UX Güncellemesi ile Aurora tema, canlı Model Konsolu, unified diff ve açılışta GitHub sürüm kontrolü yapan kurulum sunar.</p>
+      </main>
+    </noscript>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>
