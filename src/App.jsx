@@ -138,29 +138,6 @@ const featuresV100 = [
   },
 ]
 
-const compareRows = [
-  {
-    area: 'Alt Panel',
-    before: 'Salt metin Araç Günlüğü',
-    after: 'Filtreli Canlı Model Konsolu + PowerShell girişi',
-  },
-  {
-    area: 'Başlangıç Dizini',
-    before: 'Programın çalıştırıldığı klasör',
-    after: 'Kullanıcı klasörü (otomatik)',
-  },
-  {
-    area: 'Kurulum & Bakım',
-    before: 'Temel kurulum sihirbazı (v1.0.0)',
-    after: 'Otomatik Kur, Onar, Güncelleme Algılama & Kaldır',
-  },
-  {
-    area: 'Tasarım Dili',
-    before: 'Düz koyu tema & klasik kartlar',
-    after: 'Aurora Obsidian, gradyan CTA & Bento Grid (IDE ile aynı)',
-  },
-]
-
 const setupContents = [
   { name: 'GravityLocal.exe', note: 'Model Konsollu & Aurora temalı tek dosya IDE' },
   { name: 'gravitylocal-coder (Modelfile)', note: 'Araç çağırmaya optimize özel Ollama modeli' },
@@ -365,26 +342,100 @@ export default function App() {
             <section id="farklar" className="section">
               <div className="wrap">
                 <div className="section-head">
-                  <span className="section-kicker">Öncesi → Sonrası</span>
-                  <h2 className="section-title">v1.0.0’dan v1.1.0’a ne değişti?</h2>
+                  <span className="section-kicker">Öncesi / Sonrası</span>
+                  <h2 className="section-title">Sitenin eski ve yeni tasarımı (%50 / %50)</h2>
                   <p className="section-desc">
-                    Üstteki panelden eski site görünümüne tek tıkla dönebilir veya temel farkları
-                    buradan inceleyebilirsin.
+                    Sol yarıda v1.0.0 klasik tasarım, sağ yarıda v1.1.0 Aurora tasarım yan yana.
+                    Tam ekran incelemek için herhangi bir tarafa tıkla.
                   </p>
                 </div>
-                <div className="diff-table">
-                  <div className="diff-head">
-                    <span>Alan</span>
-                    <span>Öncesi (v1.0.0)</span>
-                    <span>Sonrası (v1.1.0)</span>
-                  </div>
-                  {compareRows.map((row) => (
-                    <div className="diff-row" key={row.area}>
-                      <span className="diff-area">{row.area}</span>
-                      <span className="diff-old">{row.before}</span>
-                      <span className="diff-new">{row.after}</span>
+                <div className="split-wrap">
+                  <button
+                    type="button"
+                    className="split-pane split-old"
+                    onClick={() => {
+                      setViewMode('before')
+                      window.scrollTo({ top: 0, behavior: 'smooth' })
+                    }}
+                  >
+                    <div className="split-label">
+                      <span>Öncesi · v1.0.0</span>
+                      <span className="mono">%50</span>
                     </div>
-                  ))}
+                    <div className="mini-site mini-site-old">
+                      <div className="mini-nav">
+                        <span className="mini-brand">GravityLocal</span>
+                        <span className="mini-nav-btn">İndir</span>
+                      </div>
+                      <div className="mini-body">
+                        <span className="mini-kicker-old">v1.0.0 · Yerel AI IDE</span>
+                        <h4>
+                          Kodunu <span>bilgisayarında</span> yaz.
+                        </h4>
+                        <p>Düz koyu zemin, basit tek satır başlık ve klasik 3 sütunlu kart düzeni.</p>
+                        <span className="mini-cta-old">İndir · 68.1 MB</span>
+                        <div className="mini-cards">
+                          <div className="mini-card-old">
+                            <strong>Yerel Çalışır</strong>
+                            <span>Ollama bağlantılı</span>
+                          </div>
+                          <div className="mini-card-old">
+                            <strong>Araç Günlüğü</strong>
+                            <span>Ham çıktı akışı</span>
+                          </div>
+                          <div className="mini-card-old">
+                            <strong>Tek Kurulum</strong>
+                            <span>Klasik sihirbaz</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </button>
+
+                  <button
+                    type="button"
+                    className="split-pane split-new"
+                    onClick={() => {
+                      setViewMode('after')
+                      window.scrollTo({ top: 0, behavior: 'smooth' })
+                    }}
+                  >
+                    <div className="split-label">
+                      <span>Sonrası · v1.1.0</span>
+                      <span className="mono">%50</span>
+                    </div>
+                    <div className="mini-site mini-site-new">
+                      <div className="mini-nav mini-nav-glass">
+                        <span className="mini-brand">GravityLocal</span>
+                        <span className="mini-nav-btn mini-nav-grad">İndir</span>
+                      </div>
+                      <div className="mini-body">
+                        <span className="mini-pill-new">
+                          <span className="mini-dot" />
+                          v1.1.0 · Aurora Tema
+                        </span>
+                        <h4>
+                          Kodunu <span>yerel</span> bir yapay zeka ile yaz.
+                        </h4>
+                        <p>Aurora ışıma, cam üst bar, nokta ızgaralı arka plan ve gradyan CTA.</p>
+                        <span className="mini-cta-new">Ücretsiz İndir · 68.2 MB</span>
+                        <div className="mini-bento">
+                          <div className="mini-card-new wide">
+                            <strong>Canlı Model Konsolu</strong>
+                            <span>&lt;think&gt; izi ve PS &gt; satırı</span>
+                          </div>
+                          <div className="mini-card-new">
+                            <strong>Oto Kurulum</strong>
+                            <span>4 adımlı kurulum</span>
+                          </div>
+                          <div className="mini-card-new">
+                            <strong>Sürüm Kontrolü</strong>
+                            <span>Anında güncelle</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </button>
                 </div>
               </div>
             </section>
