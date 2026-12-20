@@ -1,3 +1,7 @@
+import { useState } from 'react'
+import AccountModal from './AccountModal'
+import { getSession } from './supabase'
+
 const V120_URL = './GravityLocal_Setup_v1.2.0.exe'
 const V120_FILE = 'GravityLocal_Setup_v1.2.0.exe'
 const V120_SIZE = '68.8 MB'
@@ -115,6 +119,9 @@ const setupContents = [
 ]
 
 export default function App() {
+  const [accountOpen, setAccountOpen] = useState(false)
+  const [session, setSession] = useState(() => getSession())
+
   return (
     <div className="page-shell">
       <div className="ambient-bg" aria-hidden="true" />
@@ -132,6 +139,13 @@ export default function App() {
           <nav className="nav-links">
             <a href="#ozellikler">Özellikler</a>
             <a href="./karsilastir.html">Öncesi / Sonrası</a>
+            <button
+              type="button"
+              className={`nav-account${session ? ' is-authed' : ''}`}
+              onClick={() => setAccountOpen(true)}
+            >
+              {session ? `● ${(session.user?.email || 'Hesap').split('@')[0]}` : 'Hesap'}
+            </button>
             <a href="#indir" className="nav-dl">
               İndir (.exe)
             </a>
@@ -274,6 +288,12 @@ export default function App() {
           <span>Python &amp; PyQt6 · Ollama ile tamamen yerel çalışır</span>
         </div>
       </footer>
+
+      <AccountModal
+        open={accountOpen}
+        onClose={() => setAccountOpen(false)}
+        onAuthChange={(s) => setSession(s)}
+      />
     </div>
   )
 }
