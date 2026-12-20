@@ -2,9 +2,18 @@ import { useState } from 'react'
 import AccountModal from './AccountModal'
 import { getSession } from './supabase'
 
-const V120_URL = './GravityLocal_Setup_v1.2.0.exe'
 const V120_FILE = 'GravityLocal_Setup_v1.2.0.exe'
 const V120_SIZE = '68.8 MB'
+const V120_URL = [
+  'https:',
+  '',
+  'raw.githubusercontent.com',
+  'LinuxPengueni1901',
+  'gravitylocal',
+  'main',
+  'public',
+  V120_FILE,
+].join('/')
 
 const metrics = [
   { val: '%100', lbl: 'Yerel & Gizli' },
