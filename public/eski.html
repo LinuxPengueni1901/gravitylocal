@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/x-icon" href="./gravitylocal.ico" />
+    <title>GravityLocal v1.1.0 — Klasik Tasarım (Öncesi)</title>
+    <style>
+      :root {
+        --bg-root: #07090e;
+        --bg-rail: #090c14;
+        --bg-panel: #0c101a;
+        --bg-surface: #121826;
+        --bg-elevated: #171f32;
+        --border: #1d263a;
+        --border-strong: #2c3a57;
+        --accent: #6e8bff;
+        --accent-hover: #8aa2ff;
+        --accent-cyan: #38bdf8;
+        --accent-dim: #1e2c52;
+        --text: #e8eef8;
+        --text-muted: #8f9cb5;
+        --text-dim: #52607a;
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        background-color: var(--bg-root);
+        color: var(--text);
+        font-family: "Segoe UI Variable", "Segoe UI", "Inter", system-ui, -apple-system, sans-serif;
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      code,
+      .mono {
+        font-family: "Cascadia Code", "JetBrains Mono", "Consolas", monospace;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .wrap {
+        width: min(1060px, 100% - 32px);
+        margin: 0 auto;
+      }
+
+      .nav {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        background: rgba(7, 9, 14, 0.88);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--border);
+      }
+
+      .nav-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 60px;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 600;
+        font-size: 15px;
+        letter-spacing: -0.01em;
+      }
+
+      .brand img {
+        width: 24px;
+        height: 24px;
+        border-radius: 6px;
+      }
+
+      .ver-pill {
+        font-size: 11px;
+        font-weight: 500;
+        color: var(--accent-cyan);
+        background: var(--accent-dim);
+        border: 1px solid rgba(56, 189, 248, 0.25);
+        padding: 2px 8px;
+        border-radius: 999px;
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 22px;
+        font-size: 13.5px;
+        color: var(--text-muted);
+      }
+
+      .nav-links a:hover {
+        color: var(--text);
+      }
+
+      .nav-dl {
+        color: var(--text) !important;
+        background: var(--bg-surface);
+        border: 1px solid var(--border-strong);
+        padding: 6px 14px;
+        border-radius: 7px;
+        font-weight: 500;
+        transition: background 0.15s ease, border-color 0.15s ease;
+      }
+
+      .nav-dl:hover {
+        background: var(--bg-elevated);
+        border-color: var(--accent);
+      }
+
+      .hero {
+        padding: 72px 0 48px;
+        text-align: center;
+      }
+
+      .hero h1 {
+        font-size: clamp(32px, 5vw, 50px);
+        line-height: 1.12;
+        letter-spacing: -0.03em;
+        font-weight: 700;
+        max-width: 720px;
+        margin: 0 auto 18px;
+      }
+
+      .hero h1 span {
+        color: var(--accent);
+      }
+
+      .hero-sub {
+        color: var(--text-muted);
+        font-size: clamp(15px, 2vw, 17px);
+        max-width: 600px;
+        margin: 0 auto 30px;
+      }
+
+      .hero-actions {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      .btn-primary {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        background: var(--accent);
+        color: #07090e;
+        font-weight: 600;
+        font-size: 14.5px;
+        padding: 12px 22px;
+        border-radius: 8px;
+        border: 1px solid transparent;
+        transition: background 0.15s ease, transform 0.15s ease;
+      }
+
+      .btn-primary:hover {
+        background: var(--accent-hover);
+        transform: translateY(-1px);
+      }
+
+      .meta-note {
+        margin-top: 14px;
+        font-size: 12.5px;
+        color: var(--text-dim);
+      }
+
+      .section {
+        padding: 58px 0;
+        border-top: 1px solid var(--border);
+      }
+
+      .section-title {
+        font-size: 24px;
+        letter-spacing: -0.02em;
+        margin-bottom: 8px;
+      }
+
+      .section-desc {
+        color: var(--text-muted);
+        font-size: 14.5px;
+        margin-bottom: 28px;
+        max-width: 640px;
+      }
+
+      .grid-3 {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+      }
+
+      .card {
+        background: var(--bg-panel);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 18px;
+      }
+
+      .card h3 {
+        font-size: 15px;
+        margin-bottom: 6px;
+        font-weight: 600;
+      }
+
+      .card p {
+        font-size: 13.5px;
+        color: var(--text-muted);
+      }
+
+      .dl-panel {
+        background: var(--bg-panel);
+        border: 1px solid var(--border-strong);
+        border-radius: 12px;
+        padding: 24px;
+        display: grid;
+        grid-template-columns: 1.2fr 1fr;
+        gap: 24px;
+        align-items: center;
+      }
+
+      .file-list {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .file-list li {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        padding: 9px 12px;
+        background: var(--bg-surface);
+        border: 1px solid var(--border);
+        border-radius: 7px;
+        font-size: 13px;
+      }
+
+      .file-list span {
+        color: var(--text-muted);
+        font-size: 12px;
+        text-align: right;
+      }
+
+      .dl-right h3 {
+        font-size: 18px;
+        margin-bottom: 8px;
+      }
+
+      .dl-right p {
+        font-size: 13.5px;
+        color: var(--text-muted);
+        margin-bottom: 18px;
+      }
+
+      .footer {
+        border-top: 1px solid var(--border);
+        padding: 26px 0 40px;
+        color: var(--text-dim);
+        font-size: 13px;
+      }
+
+      .footer-inner {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      @media (max-width: 820px) {
+        .dl-panel,
+        .grid-3 {
+          grid-template-columns: 1fr;
+        }
+
+        .nav-links a:not(.nav-dl) {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="nav">
+      <div class="wrap nav-inner">
+        <div class="brand">
+          <img src="./gravitylocal.ico" alt="GravityLocal simgesi" />
+          <span>GravityLocal</span>
+          <span class="ver-pill mono">v1.0.0</span>
+        </div>
+        <nav class="nav-links">
+          <a href="#ozellikler">Özellikler</a>
+          <a href="#indir" class="nav-dl">İndir (.exe)</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="wrap">
+          <h1>
+            Ollama ile yerelde çalışan <span>AI IDE</span>
+          </h1>
+          <p class="hero-sub">
+            API limitleri ve bulut zorunluluğu olmadan, doğrudan kendi bilgisayarında kod okuyan,
+            düşünce adımlarını canlı gösteren ve diff üzerinden düzenleme öneren Python / PyQt6
+            geliştirme ortamı.
+          </p>
+          <div class="hero-actions">
+            <a
+              class="btn-primary"
+              href="./GravityLocal_Setup_v1.0.0.exe"
+              download="GravityLocal_Setup_v1.0.0.exe"
+            >
+              Windows Setup İndir (.exe · 68.1 MB)
+            </a>
+          </div>
+          <p class="meta-note">
+            Windows 10/11 · Tek dosya kurulum sihirbazı — ek betik gerekmez
+          </p>
+        </div>
+      </section>
+
+      <section id="ozellikler" class="section">
+        <div class="wrap">
+          <h2 class="section-title">İçinde neler var?</h2>
+          <p class="section-desc">
+            Google Antigravity IDE akışlarından esinlenerek hazırlandı, tüm iletişim yerel Ollama
+            servisi üzerinden geçer.
+          </p>
+          <div class="grid-3">
+            <article class="card">
+              <h3>Otonom ajan döngüsü</h3>
+              <p>
+                Dosyaları listeler, okur, plan çıkarır, düzenler ve istersen terminalde çalıştırıp
+                sonucu kontrol eder.
+              </p>
+            </article>
+            <article class="card">
+              <h3>Canlı düşünce adımları</h3>
+              <p>
+                Ajan çalışırken yaptığı her adımı zaman damgalı ve açılır-kapanır kartta gösterir;
+                reasoning modellerini (&lt;think&gt;) destekler.
+              </p>
+            </article>
+            <article class="card">
+              <h3>Çift katmanlı araç çağırma</h3>
+              <p>
+                Ollama tools API yanında çıplak JSON araç çağrılarını ve kod bloklarını otomatik
+                yakalayıp Diff açar.
+              </p>
+            </article>
+            <article class="card">
+              <h3>3 izin modu</h3>
+              <p>
+                Sor, Otomatik Düzenle veya Tam Otonom. Değişiklikleri kabul etmeden önce
+                kırmızı-yeşil diff olarak görürsün.
+              </p>
+            </article>
+            <article class="card">
+              <h3>Satır içi AI (Ctrl+I)</h3>
+              <p>
+                Editörde seçtiğin kod bloğuna açıklama, düzeltme ya da refactor uygulamak için
+                sohbete geçmen gerekmez.
+              </p>
+            </article>
+            <article class="card">
+              <h3>Özel gravitylocal-coder modeli</h3>
+              <p>
+                Kurulum sihirbazı, Ollama’daki mevcut kodlama modelini temel alıp araç çağırma ve
+                Diff üretimine optimize edilmiş gravitylocal-coder modelini otomatik oluşturur.
+              </p>
+            </article>
+            <article class="card">
+              <h3>Tek tıkla Windows Setup</h3>
+              <p>
+                Karanlık temalı kurulum sihirbazı kısayolları, isteğe bağlı Ollama kurulumunu ve
+                model modlamayı halleder.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="indir" class="section">
+        <div class="wrap">
+          <h2 class="section-title">İndir</h2>
+          <p class="section-desc">
+            Tek kurulum dosyası ile masaüstü kısayolu, Başlat menüsü girişi ve isteğe bağlı Ollama
+            kurulumu birlikte gelir.
+          </p>
+          <div class="dl-panel">
+            <ul class="file-list">
+              <li>
+                <code class="mono">GravityLocal.exe</code>
+                <span>Tek dosya Windows AI IDE uygulaması</span>
+              </li>
+              <li>
+                <code class="mono">gravitylocal-coder (Modelfile)</code>
+                <span>Kurulumda otomatik oluşturulan özel Ollama modeli</span>
+              </li>
+              <li>
+                <code class="mono">model_modla.py</code>
+                <span>Kendi temel modelini modlamak için CLI aracı</span>
+              </li>
+              <li>
+                <code class="mono">Masaüstü &amp; Başlat Kısayolu</code>
+                <span>Kurulum sihirbazı tarafından oluşturulur</span>
+              </li>
+              <li>
+                <code class="mono">Ollama Kurulum Seçeneği</code>
+                <span>Yoksa tek tıkla winget üzerinden kurar</span>
+              </li>
+              <li>
+                <code class="mono">README.md &amp; requirements.txt</code>
+                <span>Kullanım notları ve bağımlılık listesi</span>
+              </li>
+            </ul>
+            <div class="dl-right">
+              <h3>GravityLocal_Setup_v1.0.0.exe</h3>
+              <p>
+                İndirdikten sonra çift tıkla, kurulum klasörünü seç ve başlat. Python kurmana ya da
+                ek betik çalıştırmana gerek kalmaz; her şey tek pakettedir.
+              </p>
+              <a
+                class="btn-primary"
+                href="./GravityLocal_Setup_v1.0.0.exe"
+                download="GravityLocal_Setup_v1.0.0.exe"
+              >
+                Windows Setup İndir (68.1 MB)
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="wrap footer-inner">
+        <span>GravityLocal v1.0.0 — Python &amp; PyQt6 ile yerel AI IDE</span>
+        <span>Ollama ile tamamen yerel çalışır</span>
+      </div>
+    </footer>
+  </body>
+</html>

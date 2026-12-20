@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/x-icon" href="./gravitylocal.ico" />
+    <title>GravityLocal — Öncesi / Sonrası (%50 / %50 Tam Site Karşılaştırması)</title>
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html,
+      body {
+        height: 100%;
+        background: #06080d;
+        color: #eef2fb;
+        font-family: "Segoe UI Variable", "Segoe UI", "Inter", system-ui, -apple-system, sans-serif;
+        overflow: hidden;
+      }
+
+      .topbar {
+        height: 48px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 0 16px;
+        background: #090c14;
+        border-bottom: 1px solid rgba(110, 139, 255, 0.24);
+      }
+
+      .title {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 13.5px;
+        font-weight: 700;
+      }
+
+      .title img {
+        width: 20px;
+        height: 20px;
+        border-radius: 5px;
+      }
+
+      .badge {
+        font-family: "Cascadia Code", "JetBrains Mono", "Consolas", monospace;
+        font-size: 11px;
+        font-weight: 600;
+        color: #8ea6ff;
+        background: rgba(110, 139, 255, 0.14);
+        border: 1px solid rgba(110, 139, 255, 0.3);
+        padding: 2px 8px;
+        border-radius: 999px;
+      }
+
+      .actions {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .actions a {
+        text-decoration: none;
+        color: #cdd8ee;
+        font-size: 12px;
+        font-weight: 600;
+        padding: 5px 11px;
+        border-radius: 999px;
+        border: 1px solid rgba(148, 163, 184, 0.25);
+        background: rgba(17, 23, 38, 0.8);
+        transition: border-color 0.15s ease, color 0.15s ease;
+      }
+
+      .actions a:hover {
+        color: #fff;
+        border-color: #6e8bff;
+      }
+
+      .actions a.primary {
+        background: linear-gradient(135deg, #6e8bff 0%, #4ec5fb 100%);
+        color: #060911;
+        border: none;
+      }
+
+      .split {
+        height: calc(100vh - 48px);
+        display: grid;
+        grid-template-columns: 50% 50%;
+      }
+
+      .pane {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+        min-height: 0;
+      }
+
+      .pane-old {
+        border-right: 2px solid rgba(110, 139, 255, 0.45);
+      }
+
+      .pane-head {
+        height: 34px;
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 14px;
+        font-size: 11.5px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+      }
+
+      .pane-old .pane-head {
+        background: #0b0e16;
+        color: #93a1b9;
+      }
+
+      .pane-new .pane-head {
+        background: linear-gradient(90deg, rgba(110, 139, 255, 0.18), rgba(56, 189, 248, 0.12));
+        color: #8ea6ff;
+      }
+
+      .pane-head a {
+        text-decoration: none;
+        font-size: 11px;
+        color: inherit;
+        opacity: 0.85;
+      }
+
+      .pane-head a:hover {
+        opacity: 1;
+        text-decoration: underline;
+      }
+
+      iframe {
+        width: 100%;
+        flex: 1;
+        border: none;
+        background: #06080d;
+      }
+
+      @media (max-width: 900px) {
+        html,
+        body {
+          overflow: auto;
+        }
+
+        .split {
+          height: auto;
+          grid-template-columns: 1fr;
+        }
+
+        .pane-old {
+          border-right: none;
+          border-bottom: 2px solid rgba(110, 139, 255, 0.45);
+        }
+
+        iframe {
+          min-height: 75vh;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="title">
+        <img src="./gravitylocal.ico" alt="GravityLocal" />
+        <span>GravityLocal · Öncesi / Sonrası</span>
+        <span class="badge">%50 / %50</span>
+      </div>
+      <div class="actions">
+        <a href="./eski.html" target="_blank" rel="noreferrer">Eski Siteyi Aç</a>
+        <a href="./index.html" target="_blank" rel="noreferrer">Yeni Siteyi Aç</a>
+        <a href="./index.html" class="primary">← Ana Siteye Dön</a>
+      </div>
+    </header>
+
+    <main class="split">
+      <section class="pane pane-old" aria-label="Eski site tasarımı">
+        <div class="pane-head">
+          <span>Öncesi · Eski Site (%50 · v1.0.0)</span>
+          <a href="./eski.html" target="_blank" rel="noreferrer">Tam Ekran ↗</a>
+        </div>
+        <iframe src="./eski.html" title="GravityLocal Eski Site Tasarımı"></iframe>
+      </section>
+
+      <section class="pane pane-new" aria-label="Yeni site tasarımı">
+        <div class="pane-head">
+          <span>Sonrası · Yeni Site (%50 · v1.1.0)</span>
+          <a href="./index.html" target="_blank" rel="noreferrer">Tam Ekran ↗</a>
+        </div>
+        <iframe src="./index.html" title="GravityLocal Yeni Site Tasarımı"></iframe>
+      </section>
+    </main>
+  </body>
+</html>
