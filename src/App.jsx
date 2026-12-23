@@ -1,10 +1,10 @@
-import { useEffect, useState } from 'react'
+﻿import { useEffect, useState } from 'react'
 import AccountModal from './AccountModal'
 import { getSession } from './supabase'
 import { COPY, detectInitialLang, saveLang } from './i18n'
 
-const V140_FILE = 'GravityLocal_Setup_v1.4.0.exe'
-const V140_SIZE = '68.8 MB'
+const V140_FILE = 'GravityLocal_Setup_v1.4.1.exe'
+const V140_SIZE = '68.4 MB'
 const V140_URL = [
   'https:',
   '',
@@ -95,7 +95,7 @@ export default function App() {
               <img src="./gravitylocal.ico" alt="GravityLocal" />
             </span>
             <span>GravityLocal</span>
-            <span className="ver-pill mono">v1.4.0</span>
+            <span className="ver-pill mono">v1.4.1</span>
           </div>
           <nav className="nav-links">
             <a href="#ozellikler">{t.navFeatures}</a>
@@ -121,7 +121,7 @@ export default function App() {
               className={`nav-account${session ? ' is-authed' : ''}`}
               onClick={() => setAccountOpen(true)}
             >
-              {session ? `● ${(session.user?.email || t.navAccount).split('@')[0]}` : t.navAccount}
+              {session ? `â— ${(session.user?.email || t.navAccount).split('@')[0]}` : t.navAccount}
             </button>
             <a href="#indir" className="nav-dl">
               {t.navDownload}
@@ -228,7 +228,7 @@ export default function App() {
               </ul>
               <div className="dl-right">
                 <div className="dl-badge-row">
-                  <span className="dl-chip mono">v1.4.0</span>
+                  <span className="dl-chip mono">v1.4.1</span>
                   <span className="dl-chip green">{t.dlBadgeGreen}</span>
                   <span className="dl-chip mono">{V140_SIZE}</span>
                 </div>
@@ -237,7 +237,7 @@ export default function App() {
                 <a className="btn-primary" href={V140_URL} download={V140_FILE}>
                   {icons.download}
                   <span>
-                    {t.dlBtn} · {V140_SIZE}
+                    {t.dlBtn} Â· {V140_SIZE}
                   </span>
                 </a>
               </div>
