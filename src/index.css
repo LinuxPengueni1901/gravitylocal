@@ -1371,3 +1371,45 @@ footer {
   background: #6e8bff;
   color: #070a12;
 }
+
+.updates-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.update-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.update-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.update-list li {
+  position: relative;
+  padding-left: 16px;
+  font-size: 13.5px;
+  color: var(--text-muted);
+  line-height: 1.55;
+}
+
+.update-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 8px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #6e8bff, #38bdf8);
+}
+
+@media (max-width: 900px) {
+  .updates-grid {
+    grid-template-columns: 1fr;
+  }
+}

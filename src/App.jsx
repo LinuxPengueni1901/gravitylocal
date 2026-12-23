@@ -1,4 +1,4 @@
-﻿import { useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import AccountModal from './AccountModal'
 import { getSession } from './supabase'
 import { COPY, detectInitialLang, saveLang } from './i18n'
@@ -98,6 +98,7 @@ export default function App() {
             <span className="ver-pill mono">v1.4.1</span>
           </div>
           <nav className="nav-links">
+            <a href="#yenilikler">{t.navUpdates}</a>
             <a href="#ozellikler">{t.navFeatures}</a>
             <a href="./karsilastir.html">{t.navCompare}</a>
             <div className="lang-toggle" role="group" aria-label="Language">
@@ -121,7 +122,7 @@ export default function App() {
               className={`nav-account${session ? ' is-authed' : ''}`}
               onClick={() => setAccountOpen(true)}
             >
-              {session ? `â— ${(session.user?.email || t.navAccount).split('@')[0]}` : t.navAccount}
+              {session ? `● ${(session.user?.email || t.navAccount).split('@')[0]}` : t.navAccount}
             </button>
             <a href="#indir" className="nav-dl">
               {t.navDownload}
@@ -161,6 +162,30 @@ export default function App() {
                   <span className="metric-val mono">{m.val}</span>
                   <span className="metric-lbl">{m.lbl}</span>
                 </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section id="yenilikler" className="section">
+          <div className="wrap">
+            <div className="section-head">
+              <span className="section-kicker">{t.updatesKicker}</span>
+              <h2 className="section-title">{t.updatesTitle}</h2>
+              <p className="section-desc">{t.updatesDesc}</p>
+            </div>
+            <div className="bento updates-grid">
+              {t.updates.map((u) => (
+                <article className="card update-card" key={u.title}>
+                  <span className="card-tag mono">{u.tag}</span>
+                  <div className="card-icon">{icons[u.iconKey]}</div>
+                  <h3>{u.title}</h3>
+                  <ul className="update-list">
+                    {u.points.map((pt) => (
+                      <li key={pt}>{pt}</li>
+                    ))}
+                  </ul>
+                </article>
               ))}
             </div>
           </div>
@@ -237,7 +262,7 @@ export default function App() {
                 <a className="btn-primary" href={V140_URL} download={V140_FILE}>
                   {icons.download}
                   <span>
-                    {t.dlBtn} Â· {V140_SIZE}
+                    {t.dlBtn} · {V140_SIZE}
                   </span>
                 </a>
               </div>
