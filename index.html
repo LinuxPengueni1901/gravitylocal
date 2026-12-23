@@ -4,14 +4,14 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="google-site-verification" content="nLqbbBdGJCpXmehPt5vL7sjJmrRO0g5NcxCH0HkyJj8" />
-    <title>GravityLocal AI IDE v1.3.0 — Ücretsiz Yerel Ollama Kod Editörü</title>
+    <title>GravityLocal AI IDE v1.4.0 — Ücretsiz Yerel Ollama Kod Editörü</title>
     <meta
       name="description"
-      content="GravityLocal (Gravity Local IDE), Ollama ile tamamen kendi bilgisayarınızda ve internetsiz çalışan ücretsiz Windows AI kod editörüdür. v1.3.0 ile Supabase hesap girişi, bulut sohbet yedekleme ve kurtarma eklendi."
+      content="GravityLocal (Gravity Local IDE), Ollama ile tamamen kendi bilgisayarınızda ve internetsiz çalışan ücretsiz Windows AI kod editörüdür. v1.4.0 ile Türkçe ve İngilizce (TR / EN) dil desteği eklendi."
     />
     <meta
       name="keywords"
-      content="GravityLocal, Gravity Local IDE, yerel AI IDE, Ollama IDE, çevrimdışı kod editörü, offline AI IDE, ücretsiz AI kod editörü, PyQt6 IDE, otonom kodlama ajanı, gravitylocal-coder, Windows AI IDE, Antigravity alternatifi"
+      content="GravityLocal, Gravity Local IDE, yerel AI IDE, Ollama IDE, çevrimdışı kod editörü, offline AI IDE, free local AI IDE, ücretsiz AI kod editörü, PyQt6 IDE, otonom kodlama ajanı, gravitylocal-coder, Windows AI IDE"
     />
     <meta name="author" content="GravityLocal" />
     <meta name="application-name" content="GravityLocal AI IDE" />
@@ -22,20 +22,21 @@
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="tr_TR" />
+    <meta property="og:locale:alternate" content="en_US" />
     <meta property="og:site_name" content="GravityLocal AI IDE" />
-    <meta property="og:title" content="GravityLocal AI IDE v1.3.0 — Ücretsiz Yerel Ollama Kod Editörü" />
+    <meta property="og:title" content="GravityLocal AI IDE v1.4.0 — Free Local Ollama Code Editor" />
     <meta
       property="og:description"
-      content="v1.3.0 Hesap & Bulut Sohbetler: Supabase Auth ile hesap oluşturma, otomatik sohbet yedekleme ve kurtarma."
+      content="v1.4.0: Full Turkish & English (TR / EN) language support across the IDE, setup wizard, and website."
     />
     <meta property="og:image" content="./gravitylocal.ico" />
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary" />
-    <meta name="twitter:title" content="GravityLocal AI IDE v1.3.0 — Ücretsiz Yerel Ollama Kod Editörü" />
+    <meta name="twitter:title" content="GravityLocal AI IDE v1.4.0 — Free Local Ollama Code Editor" />
     <meta
       name="twitter:description"
-      content="Ollama ile yerelde çalışan ücretsiz Windows AI IDE. v1.3.0 ile Supabase hesap ve bulut sohbet kurtarma geldi."
+      content="Autonomous local AI IDE powered by Ollama on Windows. Now with TR / EN bilingual UI in v1.4.0."
     />
     <meta name="twitter:image" content="./gravitylocal.ico" />
 
@@ -51,27 +52,27 @@
             "@type": "WebSite",
             "name": "GravityLocal AI IDE",
             "alternateName": ["GravityLocal", "Gravity Local IDE"],
-            "inLanguage": "tr"
+            "inLanguage": ["tr", "en"]
           },
           {
             "@type": "SoftwareApplication",
             "name": "GravityLocal AI IDE",
             "alternateName": ["GravityLocal", "Gravity Local IDE"],
-            "softwareVersion": "1.3.0",
-            "releaseNotes": "Hesap & Bulut Sohbetler: Supabase Auth ile hesap oluşturma/giriş, otomatik bulut sohbet yedekleme/kurtarma ve doğrudan GitHub güncelleyicisi.",
+            "softwareVersion": "1.4.0",
+            "releaseNotes": "TR / EN bilingual support across the IDE, Account dialog, Model Console, setup wizard, and website.",
             "operatingSystem": "Windows 10, Windows 11",
             "applicationCategory": "DeveloperApplication",
-            "inLanguage": "tr",
+            "inLanguage": ["tr", "en"],
             "fileSize": "68.8 MB",
-            "softwareRequirements": "Ollama (kurulum uygulaması tarafından otomatik kurulur)",
-            "description": "Ollama ile tamamen kendi bilgisayarınızda ve internetsiz çalışan, Aurora temalı, canlı Model Konsolu, unified diff ve özel gravitylocal-coder modeli sunan ücretsiz Windows yapay zeka geliştirme ortamı.",
+            "softwareRequirements": "Ollama (automatically installed by the setup app)",
+            "description": "Free local AI coding IDE powered by Ollama on Windows, featuring Aurora UI, live Model Console, unified diff, Supabase cloud chat backup, and TR / EN bilingual support.",
             "featureList": [
-              "Otonom kodlama ajanı döngüsü",
-              "Canlı Model Konsolu (<think> ve araç çıktıları)",
-              "Aurora & Electric Indigo arayüz teması",
-              "Çift katmanlı araç çağırma ve Unified Diff",
-              "Satır içi AI düzenleme (Ctrl+I) ve komut paleti (Ctrl+P)",
-              "Açılışta GitHub repo sürüm kontrolü yapan tek dosya kurulum"
+              "Turkish & English (TR / EN) bilingual UI",
+              "Autonomous coding agent loop",
+              "Live Model Console (<think> and tool outputs)",
+              "Aurora & Electric Indigo theme",
+              "Supabase Auth & cloud chat backup/recovery",
+              "Startup GitHub repo version check and direct updater"
             ],
             "offers": {
               "@type": "Offer",
@@ -100,10 +101,10 @@
               },
               {
                 "@type": "Question",
-                "name": "GravityLocal v1.2.0 UX Güncellemesi neler getiriyor?",
+                "name": "GravityLocal v1.4.0 neler getiriyor?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "v1.2.0 sürümü Aurora tema uyumu, canlı Model Konsolu, açılışta GitHub reposundan sürüm kontrolü yaparak eski kurulumları uyaran akıllı kurulum ve gömülü onarma/kaldırma araçları içerir."
+                  "text": "v1.4.0 sürümü IDE, kurulum uygulaması, hesap penceresi, Model Konsolu ve web sitesi genelinde tek tıkla Türkçe / İngilizce (TR / EN) dil desteğini getirir."
                 }
               }
             ]
@@ -116,8 +117,8 @@
     <div id="root"></div>
     <noscript>
       <main style="max-width:760px;margin:40px auto;padding:0 16px;font-family:sans-serif;color:#eef2fb;background:#06080d;">
-        <h1>GravityLocal AI IDE v1.2.0 — Ücretsiz Yerel Ollama Kod Editörü</h1>
-        <p>GravityLocal (Gravity Local IDE), API limiti ve bulut zorunluluğu olmadan Ollama ile tamamen kendi bilgisayarınızda çalışan ücretsiz Windows AI kod editörüdür. v1.2.0 UX Güncellemesi ile Aurora tema, canlı Model Konsolu, unified diff ve açılışta GitHub sürüm kontrolü yapan kurulum sunar.</p>
+        <h1>GravityLocal AI IDE v1.4.0 — Free Local Ollama Code Editor</h1>
+        <p>GravityLocal (Gravity Local IDE) runs locally with Ollama on Windows — no API limits, now with full Turkish and English (TR / EN) support in v1.4.0.</p>
       </main>
     </noscript>
     <script type="module" src="/src/main.jsx"></script>

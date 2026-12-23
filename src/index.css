@@ -1337,3 +1337,37 @@ footer {
 .modal-msg.err {
   color: #fda4af;
 }
+
+.lang-toggle {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px;
+  border-radius: 999px;
+  background: rgba(17, 23, 38, 0.85);
+  border: 1px solid rgba(110, 139, 255, 0.25);
+  gap: 2px;
+}
+
+.lang-toggle button {
+  appearance: none;
+  border: none;
+  background: transparent;
+  color: #93a1b9;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 4px 9px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.lang-toggle button:hover {
+  color: #eef2fb;
+}
+
+.lang-toggle button.active {
+  background: #6e8bff;
+  color: #070a12;
+}

@@ -1,10 +1,11 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import AccountModal from './AccountModal'
 import { getSession } from './supabase'
+import { COPY, detectInitialLang, saveLang } from './i18n'
 
-const V120_FILE = 'GravityLocal_Setup_v1.3.0.exe'
-const V120_SIZE = '68.8 MB'
-const V120_URL = [
+const V140_FILE = 'GravityLocal_Setup_v1.4.0.exe'
+const V140_SIZE = '68.8 MB'
+const V140_URL = [
   'https:',
   '',
   'raw.githubusercontent.com',
@@ -12,15 +13,8 @@ const V120_URL = [
   'gravitylocal',
   'main',
   'public',
-  V120_FILE,
+  V140_FILE,
 ].join('/')
-
-const metrics = [
-  { val: '%100', lbl: 'Yerel & Gizli' },
-  { val: 'v1.3.0', lbl: 'Hesap & Bulut' },
-  { val: '68.8 MB', lbl: 'Tek Dosya Setup' },
-  { val: '0 TL', lbl: 'API Limiti Yok' },
-]
 
 const icons = {
   terminal: (
@@ -76,60 +70,18 @@ const icons = {
   ),
 }
 
-const features = [
-  {
-    span2: true,
-    tag: 'YENİ · v1.3.0 HESAP & BULUT',
-    icon: icons.terminal,
-    title: 'Aurora Tema & Canlı Model Konsolu',
-    text: 'IDE, web sitesi ve kurulum uygulaması aynı Aurora & Electric Indigo tasarım dilinde buluştu. Canlı Model Konsolu ile <think> düşünce akışını, yanıt token’larını ve araç çıktılarını filtreleyerek izle; aynı satırdan PowerShell komutu çalıştır.',
-  },
-  {
-    icon: icons.bot,
-    title: 'Otonom ajan döngüsü',
-    text: 'Dosyaları listeler, okur, plan çıkarır, düzenler ve terminalde çalıştırıp sonucu doğrudan kontrol eder.',
-  },
-  {
-    icon: icons.brain,
-    title: 'Canlı düşünce adımları',
-    text: 'Ajanın attığı her adımı zaman damgalı ve açılır-kapanır kartta gösterir; reasoning modellerini destekler.',
-  },
-  {
-    icon: icons.layers,
-    title: 'Çift katmanlı araç çağırma',
-    text: 'Ollama tools API yanında çıplak JSON araç çağrılarını ve kod bloklarını yakalayıp otomatik Diff açar.',
-  },
-  {
-    icon: icons.shield,
-    title: '3 izin modu & Unified Diff',
-    text: 'Sor, Otomatik Düzenle veya Tam Otonom. Değişiklikleri uygulamadan önce kırmızı-yeşil diff olarak onayla.',
-  },
-  {
-    icon: icons.zap,
-    title: 'Satır içi AI (Ctrl+I) & Ctrl+P',
-    text: 'Editörde seçtiğin koda sohbete geçmeden açıklama, düzeltme veya refactor uygula; komut paletiyle uç.',
-  },
-  {
-    span2: true,
-    tag: 'AKILLI KURULUM',
-    icon: icons.sparkles,
-    title: 'Açılışta Repo Sürüm Kontrolü & Otomatik Güncelleme',
-    text: 'Kurulum uygulaması açılmadan önce GitHub reposundaki version.json dosyasını kontrol eder; elindeki setup eskiyse yeni sürümü indirmeyi teklif eder. Ayrıca Ollama’yı kurar, gravitylocal-coder modelini uyarlar, onarma ve kaldırma araçlarını gömülü sunar.',
-  },
-]
-
-const setupContents = [
-  { name: 'GravityLocal.exe', note: 'Aurora temalı & Model Konsollu tek dosya IDE' },
-  { name: 'Repo Sürüm Kontrolü', note: 'Setup açılmadan önce yeni sürümü otomatik denetler' },
-  { name: 'gravitylocal-coder (Modelfile)', note: 'Araç çağırmaya optimize özel Ollama modeli' },
-  { name: 'model_modla.py', note: 'Kendi temel modelini modlamak için CLI aracı' },
-  { name: 'Kur / Onar / Güncelle / Kaldır', note: 'Aynı .exe içinde gömülü bakım ve sürüm algılama' },
-  { name: 'Windows Uygulamalar Kaydı', note: 'Ayarlar üzerinden doğrudan onarım ve kaldırma' },
-]
-
 export default function App() {
+  const [lang, setLang] = useState(() => detectInitialLang())
   const [accountOpen, setAccountOpen] = useState(false)
   const [session, setSession] = useState(() => getSession())
+
+  const t = COPY[lang] || COPY.tr
+
+  useEffect(() => {
+    saveLang(lang)
+    document.documentElement.lang = lang
+    document.title = t.htmlTitle
+  }, [lang, t.htmlTitle])
 
   return (
     <div className="page-shell">
@@ -140,23 +92,39 @@ export default function App() {
         <div className="wrap nav-inner">
           <div className="brand">
             <span className="brand-icon-wrap">
-              <img src="./gravitylocal.ico" alt="GravityLocal simgesi" />
+              <img src="./gravitylocal.ico" alt="GravityLocal" />
             </span>
             <span>GravityLocal</span>
-            <span className="ver-pill mono">v1.3.0</span>
+            <span className="ver-pill mono">v1.4.0</span>
           </div>
           <nav className="nav-links">
-            <a href="#ozellikler">Özellikler</a>
-            <a href="./karsilastir.html">Öncesi / Sonrası</a>
+            <a href="#ozellikler">{t.navFeatures}</a>
+            <a href="./karsilastir.html">{t.navCompare}</a>
+            <div className="lang-toggle" role="group" aria-label="Language">
+              <button
+                type="button"
+                className={lang === 'tr' ? 'active' : ''}
+                onClick={() => setLang('tr')}
+              >
+                TR
+              </button>
+              <button
+                type="button"
+                className={lang === 'en' ? 'active' : ''}
+                onClick={() => setLang('en')}
+              >
+                EN
+              </button>
+            </div>
             <button
               type="button"
               className={`nav-account${session ? ' is-authed' : ''}`}
               onClick={() => setAccountOpen(true)}
             >
-              {session ? `● ${(session.user?.email || 'Hesap').split('@')[0]}` : 'Hesap'}
+              {session ? `● ${(session.user?.email || t.navAccount).split('@')[0]}` : t.navAccount}
             </button>
             <a href="#indir" className="nav-dl">
-              İndir (.exe)
+              {t.navDownload}
             </a>
           </nav>
         </div>
@@ -167,30 +135,28 @@ export default function App() {
           <div className="wrap">
             <div className="eyebrow">
               <span className="pulse-dot" />
-              <span>v1.3.0 · Hesap &amp; Bulut Sohbetler (Supabase)</span>
+              <span>{t.eyebrow}</span>
             </div>
             <h1>
-              Ollama ile yerelde çalışan <span className="grad-text">otonom AI IDE</span>
+              {t.heroTitlePre}
+              <span className="grad-text">{t.heroTitleGrad}</span>
             </h1>
-            <p className="hero-sub">
-              API limitleri ve bulut zorunluluğu olmadan, doğrudan kendi bilgisayarında kod okuyan,
-              Aurora arayüzü ve canlı Konsol’uyla öne çıkan Python / PyQt6 geliştirme ortamı.
-            </p>
+            <p className="hero-sub">{t.heroSub}</p>
             <div className="hero-actions">
-              <a className="btn-primary" href={V120_URL} download={V120_FILE}>
+              <a className="btn-primary" href={V140_URL} download={V140_FILE}>
                 {icons.download}
-                <span>Windows için İndir ({V120_SIZE})</span>
+                <span>
+                  {t.heroDownload} ({V140_SIZE})
+                </span>
               </a>
               <a className="btn-secondary" href="./karsilastir.html">
-                Öncesi / Sonrası (%50 / %50) ↗
+                {t.heroCompare}
               </a>
             </div>
-            <p className="meta-note">
-              Windows 10 / 11 · UX Güncellemesi · Repo sürüm kontrolü ve bakım araçları gömülü
-            </p>
+            <p className="meta-note">{t.metaNote}</p>
 
-            <div className="metrics" aria-label="Öne çıkan değerler">
-              {metrics.map((m) => (
+            <div className="metrics" aria-label="Metrics">
+              {t.metrics.map((m) => (
                 <div className="metric-item" key={m.lbl}>
                   <span className="metric-val mono">{m.val}</span>
                   <span className="metric-lbl">{m.lbl}</span>
@@ -203,18 +169,15 @@ export default function App() {
         <section id="ozellikler" className="section">
           <div className="wrap">
             <div className="section-head">
-              <span className="section-kicker">Yetenekler</span>
-              <h2 className="section-title">v1.3.0 Hesap &amp; Bulut Sohbetler ile yenilendi</h2>
-              <p className="section-desc">
-                Tüm iletişim bilgisayarındaki Ollama servisi üzerinden geçer; kodun, dosyaların ve
-                düşünce izin makinenin dışına çıkmaz.
-              </p>
+              <span className="section-kicker">{t.featuresKicker}</span>
+              <h2 className="section-title">{t.featuresTitle}</h2>
+              <p className="section-desc">{t.featuresDesc}</p>
             </div>
             <div className="bento">
-              {features.map((f) => (
+              {t.features.map((f) => (
                 <article className={`card${f.span2 ? ' span-2' : ''}`} key={f.title}>
                   {f.tag && <span className="card-tag mono">{f.tag}</span>}
-                  <div className="card-icon">{f.icon}</div>
+                  <div className="card-icon">{icons[f.iconKey]}</div>
                   <h3>{f.title}</h3>
                   <p>{f.text}</p>
                 </article>
@@ -227,21 +190,20 @@ export default function App() {
           <div className="wrap">
             <div className="dl-panel">
               <div>
-                <span className="section-kicker">Öncesi / Sonrası</span>
+                <span className="section-kicker">{t.compareKicker}</span>
                 <h2 className="section-title" style={{ marginTop: 8 }}>
-                  Eski ve yeni siteyi eksiksiz karşılaştır
+                  {t.compareTitle}
                 </h2>
                 <p className="section-desc" style={{ marginBottom: 0 }}>
-                  Ayrı karşılaştırma sayfasında sol %50’de klasik v1.0.0 sitesinin tamamı, sağ
-                  %50’de güncel Aurora sitesinin tamamı bağımsız olarak açılır.
+                  {t.compareDesc}
                 </p>
               </div>
               <div className="dl-right" style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
                 <a className="btn-primary" href="./karsilastir.html">
-                  %50 / %50 Karşılaştırma Sayfasını Aç ↗
+                  {t.compareOpenBtn}
                 </a>
                 <a className="btn-secondary" href="./eski.html" target="_blank" rel="noreferrer">
-                  Sadece Eski Siteyi Aç (v1.0.0)
+                  {t.compareOldBtn}
                 </a>
               </div>
             </div>
@@ -251,16 +213,13 @@ export default function App() {
         <section id="indir" className="section">
           <div className="wrap">
             <div className="section-head">
-              <span className="section-kicker">Tek Paket</span>
-              <h2 className="section-title">GravityLocal v1.3.0’ı indir</h2>
-              <p className="section-desc">
-                UX Güncellemesi ile gelen yeni kurulum dosyası açılmadan önce repodaki en son sürümü
-                kontrol eder; eskiyse indirmeyi teklif eder.
-              </p>
+              <span className="section-kicker">{t.dlKicker}</span>
+              <h2 className="section-title">{t.dlTitle}</h2>
+              <p className="section-desc">{t.dlDesc}</p>
             </div>
             <div className="dl-panel">
               <ul className="file-list">
-                {setupContents.map((item) => (
+                {t.setupContents.map((item) => (
                   <li key={item.name}>
                     <code className="mono">{item.name}</code>
                     <span>{item.note}</span>
@@ -269,18 +228,17 @@ export default function App() {
               </ul>
               <div className="dl-right">
                 <div className="dl-badge-row">
-                  <span className="dl-chip mono">v1.3.0</span>
-                  <span className="dl-chip green">Hesap &amp; Bulut</span>
-                  <span className="dl-chip mono">{V120_SIZE}</span>
+                  <span className="dl-chip mono">v1.4.0</span>
+                  <span className="dl-chip green">{t.dlBadgeGreen}</span>
+                  <span className="dl-chip mono">{V140_SIZE}</span>
                 </div>
-                <h3 className="mono">{V120_FILE}</h3>
-                <p>
-                  Eski kurulumu veya eski setup sürümünü otomatik algılar; Windows Ayarlar üzerinden
-                  doğrudan onarabilir veya kaldırabilirsin.
-                </p>
-                <a className="btn-primary" href={V120_URL} download={V120_FILE}>
+                <h3 className="mono">{V140_FILE}</h3>
+                <p>{t.dlRightText}</p>
+                <a className="btn-primary" href={V140_URL} download={V140_FILE}>
                   {icons.download}
-                  <span>İndir · {V120_SIZE}</span>
+                  <span>
+                    {t.dlBtn} · {V140_SIZE}
+                  </span>
                 </a>
               </div>
             </div>
@@ -292,14 +250,15 @@ export default function App() {
         <div className="wrap footer-inner">
           <span className="footer-brand">
             <img src="./gravitylocal.ico" alt="" width="16" height="16" style={{ borderRadius: 4 }} />
-            <span>GravityLocal AI IDE · v1.3.0 (Hesap &amp; Bulut Sohbetler)</span>
+            <span>{t.footerLeft}</span>
           </span>
-          <span>Python &amp; PyQt6 · Ollama ile tamamen yerel çalışır</span>
+          <span>{t.footerRight}</span>
         </div>
       </footer>
 
       <AccountModal
         open={accountOpen}
+        lang={lang}
         onClose={() => setAccountOpen(false)}
         onAuthChange={(s) => setSession(s)}
       />
