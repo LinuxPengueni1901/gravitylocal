@@ -4,7 +4,7 @@ import { getSession } from './supabase'
 import { COPY, detectInitialLang, saveLang } from './i18n'
 
 const V140_FILE = 'GravityLocal_Setup_v1.4.1.exe'
-const V140_SIZE = '68.4 MB'
+const V140_SIZE = '68.8 MB'
 const V140_URL = [
   'https:',
   '',

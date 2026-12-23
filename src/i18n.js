@@ -38,7 +38,7 @@ export const COPY = {
     metrics: [
       { val: '%100', lbl: 'Yerel & Gizli' },
       { val: 'v1.4.1', lbl: 'TR / EN DesteÄŸi' },
-      { val: '68.4 MB', lbl: 'Tek Dosya Setup' },
+      { val: '68.8 MB', lbl: 'Tek Dosya Setup' },
       { val: '0 TL', lbl: 'API Limiti Yok' },
     ],
     featuresKicker: 'Yetenekler',
@@ -160,7 +160,7 @@ export const COPY = {
     metrics: [
       { val: '100%', lbl: 'Local & Private' },
       { val: 'v1.4.1', lbl: 'TR / EN Support' },
-      { val: '68.4 MB', lbl: 'Single-File Setup' },
+      { val: '68.8 MB', lbl: 'Single-File Setup' },
       { val: '$0', lbl: 'No API Limits' },
     ],
     featuresKicker: 'Capabilities',
